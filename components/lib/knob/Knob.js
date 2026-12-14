@@ -103,7 +103,7 @@ export const Knob = React.memo(
 
         const valuePath = `M ${zeroX()} ${zeroY()} A ${radius} ${radius} 0 ${largeArc()} ${sweep()} ${valueX()} ${valueY()}`;
 
-        const valueToDisplay = () => props.valueTemplate.replace('{value}', props.value.toString());
+        const valueToDisplay = () => props.valueTemplate.replace('{value}', String(props.value ?? ''));
 
         const updateValue = (offsetX, offsetY) => {
             const dx = offsetX - props.size / 2;

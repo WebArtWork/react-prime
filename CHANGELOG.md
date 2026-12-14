@@ -1,5 +1,25 @@
 # Changelog
 
+## 19.0.0
+
+### Major Changes
+
+- The version now follows the React major: `19.0.0` supports React 19 (`react`, `react-dom` and `@types/react`
+  `^19.0.0` as peers); React 17 and 18 are no longer supported. Node.js 20 or newer.
+- Internal panels, sub menus, list bodies and messages take `ref` as a prop instead of `React.forwardRef`
+  (React 19). Public components are unchanged.
+- `Carousel`, `Knob`, `MeterGroup` and `OrganizationChart` render empty instead of throwing when they get no
+  value.
+- `TriStateCheckbox` no longer passes `null` as the `value` of its input, which React 19 reports as an error.
+- Releases come from pull requests with Changesets and npm trusted publishing (with provenance); every pull request
+  gets a pkg.pr.new preview build. The package ships `CHANGELOG.md`, `BREAKING.md` and `AI.md`.
+
+See `BREAKING.md` for the migration.
+
+## 1.0.2 and earlier
+
+The changes below come from PrimeReact up to 10.9.9, the codebase react-prime continues from.
+
 ## [10.9.9](https://github.com/primefaces/primereact/tree/10.9.9) (2026-08-27)
 
 [Full Changelog](https://github.com/primefaces/primereact/compare/10.9.8...10.9.9)

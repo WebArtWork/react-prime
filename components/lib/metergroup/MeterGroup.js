@@ -8,7 +8,7 @@ import { MeterGroupBase } from './MeterGroupBase';
 export const MeterGroup = (inProps) => {
     const context = React.useContext(PrimeReactContext);
     const props = MeterGroupBase.getProps(inProps, context);
-    const { values, min, max, orientation, labelPosition, start, end, meter, labelList } = props;
+    const { values: inValues, min, max, orientation, labelPosition, start, end, meter, labelList } = props;
 
     const mergeProps = useMergeProps();
     const { ptm, cx, isUnstyled } = MeterGroupBase.setMetaData({
@@ -18,6 +18,9 @@ export const MeterGroup = (inProps) => {
             disabled: props.disabled
         }
     });
+
+    // `values` defaults to null; a meter group with no values renders empty instead of throwing.
+    const values = inValues || [];
 
     useHandleStyle(MeterGroupBase.css.styles, isUnstyled, { name: 'metergroup' });
 

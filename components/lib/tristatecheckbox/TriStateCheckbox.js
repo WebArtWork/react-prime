@@ -163,8 +163,8 @@ export const TriStateCheckbox = React.memo(
                 'aria-invalid': props.invalid,
                 disabled: props.disabled,
                 readOnly: props.readOnly,
-                value: checkBoxValue,
-                checked: checkBoxValue,
+                // The null (unset) state is not a controlled value for React, so the input gets a boolean.
+                checked: checkBoxValue === true,
                 onChange: onChange
             },
             ptm('input')

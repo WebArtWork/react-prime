@@ -4,7 +4,7 @@ import { CSSTransition } from '../csstransition/CSSTransition';
 import { useMergeProps } from '../hooks/Hooks';
 import { Portal } from '../portal/Portal';
 
-export const ColorPickerPanel = React.forwardRef((props, ref) => {
+export const ColorPickerPanel = ({ ref, ...props }) => {
     const mergeProps = useMergeProps();
     const context = React.useContext(PrimeReactContext);
     const { ptm, cx } = props;
@@ -47,6 +47,6 @@ export const ColorPickerPanel = React.forwardRef((props, ref) => {
     const element = createElement();
 
     return props.inline ? element : <Portal element={element} appendTo={props.appendTo} />;
-});
+};
 
 ColorPickerPanel.displayName = 'ColorPickerPanel';
