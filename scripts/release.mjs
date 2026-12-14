@@ -44,8 +44,28 @@ const isPublished = () => {
 // A dry run always checks the build; a release skips the build when the version is on npm already.
 const published = isPublished();
 
+const tag = `${name}@${version}`;
+
+// Tags the release and tells changesets/action, which pushes the tag and creates the GitHub release.
+const tagAndReport = () => {
+    if (run('git', ['tag', '--list', tag]).stdout.trim() !== tag) run('git', ['tag', tag]);
+
+    if (process.env.CHANGESETS_OUTPUT) {
+        appendFileSync(process.env.CHANGESETS_OUTPUT, JSON.stringify({ type: 'git-tag', tag, packageName: name }) + '\n');
+    }
+};
+
+const tagIsPushed = () => run('git', ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`]).stdout.trim() !== '';
+
 if (published && !dryRun) {
-    console.log(`${name}@${version} is already on npm. Nothing to publish.`);
+    // A rerun after the publish succeeded but tagging failed: finish the tag and release without publishing again.
+    if (!tagIsPushed()) {
+        tagAndReport();
+        console.log(`${tag} is on npm but its tag is missing; tagged it for the GitHub release.`);
+    } else {
+        console.log(`${tag} is already on npm and tagged. Nothing to publish.`);
+    }
+
     process.exit(0);
 }
 
@@ -77,12 +97,6 @@ const publish = run(npm, ['publish', `./${dist}`, '--provenance', '--access', 'p
 
 if (publish.status !== 0) process.exit(publish.status ?? 1);
 
-const tag = `${name}@${version}`;
-
-if (run('git', ['tag', '--list', tag]).stdout.trim() !== tag) run('git', ['tag', tag]);
-
-if (process.env.CHANGESETS_OUTPUT) {
-    appendFileSync(process.env.CHANGESETS_OUTPUT, JSON.stringify({ type: 'git-tag', tag, packageName: name }) + '\n');
-}
+tagAndReport();
 
 console.log(`Published and tagged ${tag}.`);

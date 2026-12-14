@@ -32,7 +32,7 @@ jobs:
                   BASE_SHA: ${{ github.event.pull_request.base.sha }}
               run: |
                   changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
-                  shipped="$(echo "$changed" | grep -E '^(components/lib/|styles/|public/themes/|rollup\.config\.js$|gulpfile\.js$|README\.md$|AI\.md$|BREAKING\.md$|LICENSE\.md$)' || true)"
+                  shipped="$(echo "$changed" | grep -E '^(components/lib/|styles/|public/themes/|api-scripts/|scripts/build-lib\.mjs$|rollup\.config\.js$|gulpfile\.js$|README\.md$|AI\.md$|BREAKING\.md$|LICENSE\.md$)' || true)"
                   changesets="$(git diff --name-only --diff-filter=A "$BASE_SHA"...HEAD -- '.changeset/*.md' | grep -v '^\.changeset/README\.md$' || true)"
                   base_version="$(git show "$BASE_SHA":package.json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')"
                   head_version="$(node -p 'require("./package.json").version')"
