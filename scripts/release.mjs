@@ -55,7 +55,17 @@ const tagAndReport = () => {
     }
 };
 
-const tagIsPushed = () => run('git', ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`]).stdout.trim() !== '';
+// Fails instead of guessing: an empty answer from a failed ls-remote would read as "no tag".
+const tagIsPushed = () => {
+    const result = run('git', ['ls-remote', '--tags', 'origin', `refs/tags/${tag}`]);
+
+    if (result.status !== 0) {
+        console.error(`git ls-remote failed (${result.status}): ${result.stderr.trim()}`);
+        process.exit(1);
+    }
+
+    return result.stdout.trim() !== '';
+};
 
 if (published && !dryRun) {
     // A rerun after the publish succeeded but tagging failed: finish the tag and release without publishing again.
