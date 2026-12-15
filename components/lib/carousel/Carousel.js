@@ -448,7 +448,7 @@ export const Carousel = React.memo(
             }
 
             if (prevNumScroll !== numScrollState || prevNumVisible !== numVisibleState || (props.value && prevValue && prevValue.length !== props.value.length)) {
-                remainingItems.current = (props.value.length - numVisibleState) % numScrollState;
+                remainingItems.current = props.value ? (props.value.length - numVisibleState) % numScrollState : 0;
 
                 let page = currentPage;
 

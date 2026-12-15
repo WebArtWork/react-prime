@@ -4,7 +4,7 @@ import { CSSTransition } from '../csstransition/CSSTransition';
 import { useMergeProps } from '../hooks/Hooks';
 import { Portal } from '../portal/Portal';
 
-export const CalendarPanel = React.forwardRef((props, ref) => {
+export const CalendarPanel = ({ ref, ...props }) => {
     const cx = props.cx;
     const mergeProps = useMergeProps();
 
@@ -51,6 +51,6 @@ export const CalendarPanel = React.forwardRef((props, ref) => {
     const element = createElement();
 
     return props.inline ? element : <Portal element={element} appendTo={props.appendTo} />;
-});
+};
 
 CalendarPanel.displayName = 'CalendarPanel';

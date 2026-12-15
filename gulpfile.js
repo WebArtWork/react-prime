@@ -47,7 +47,7 @@ gulp.task('build-exports', function () {
 });
 
 gulp.task('build-meta', function () {
-    return gulp.src(['README.md', 'LICENSE.md']).pipe(gulp.dest(process.env.OUTPUT_DIR));
+    return gulp.src(['README.md', 'LICENSE.md', 'CHANGELOG.md', 'BREAKING.md', 'AI.md']).pipe(gulp.dest(process.env.OUTPUT_DIR));
 });
 
 /** @deprecated */

@@ -1,6 +1,26 @@
-### Defect Fixes
-When submitting a PR, please also <ins>**create an issue**</ins> documenting the error and [manually link to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#manually-linking-a-pull-request-or-branch-to-an-issue-using-the-issue-sidebar) or mention it in the description using #<issue_id>.
+## What changes for apps
 
-### Feature Requests
-Due to company policy, we are unable to accept feature request PRs with significant changes as such cases has to be implemented by our team following our own processes.
-Smaller scaled feature implementations such as adding a property to a component will be considered for merging.
+<!--
+Written for the developers of apps that use @wawjs/react-prime: what they get, what they need to do.
+The changeset repeats it in one or two sentences; that text goes into CHANGELOG.md and the GitHub release.
+-->
+
+## Components
+
+<!-- For example `Dropdown`, `DataTable`. -->
+
+## Migration
+
+<!-- Steps apps must take, or "None". A breaking change waits for the next React major and updates BREAKING.md. -->
+
+None.
+
+## How it was tested
+
+<!-- Specs in components/test, the pkg.pr.new preview build installed in react-app, browser checks. -->
+
+## Checklist
+
+- [ ] A changeset describes the change for apps (`.changeset/<topic>.md`), or this pull request releases nothing.
+- [ ] `npm test` and `npm run build:lib` pass.
+- [ ] `README.md` and `AI.md` are updated where the setup changed, and `BREAKING.md` for a breaking change.
