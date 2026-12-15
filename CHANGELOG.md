@@ -1,5 +1,11 @@
 # Changelog
 
+## 19.0.1
+
+### Patch Changes
+
+- [#2](https://github.com/WebArtWork/react-prime/pull/2) [`660a924`](https://github.com/WebArtWork/react-prime/commit/660a92476c17a3bf73475bdc0f4d988f3d9eb9f3) Thanks [@CrackerakiUA](https://github.com/CrackerakiUA)! - The MIT licence text in the package is now in the standard form, so npm and GitHub detect it as MIT.
+
 ## 19.0.0
 
 ### Major Changes
@@ -268,7 +274,7 @@ Field paths containing `__proto__`, `constructor` or `prototype` are now rejecte
 - ScrollPanel: Null Reference Error in iOS Safari/WKWebView [#7489](https://github.com/primefaces/primereact/issues/7489)
 - Toast remove function removes all toasts with the same message when action is done on toast with pId = 0 [#7483](https://github.com/primefaces/primereact/issues/7483)
 - DataTable: Drag Selection Issue with Grouped Rows [#7480](https://github.com/primefaces/primereact/issues/7480)
-- Password: Warning message related to aria-hidden displayed when clicking the toggleMask icon  [#7473](https://github.com/primefaces/primereact/issues/7473)
+- Password: Warning message related to aria-hidden displayed when clicking the toggleMask icon [#7473](https://github.com/primefaces/primereact/issues/7473)
 - TreeTable: Multiple filters set at once only keeps the last applied [#7469](https://github.com/primefaces/primereact/issues/7469)
 - Datatable: Sort with multiselect - wrong selection [#7468](https://github.com/primefaces/primereact/issues/7468)
 - Accordion: Incorrect imports in templatedoc [#7466](https://github.com/primefaces/primereact/issues/7466)
@@ -314,10 +320,10 @@ Field paths containing `__proto__`, `constructor` or `prototype` are now rejecte
 - MultiSelect: Inline is not working on tables filter anymore [#6838](https://github.com/primefaces/primereact/issues/6838)
 - InputTextarea: Duplicated class in DOM using className [#7345](https://github.com/primefaces/primereact/issues/7345)
 - MultiSelect: inline can't be used at first render [#7341](https://github.com/primefaces/primereact/issues/7341)
-- AutoComplete: Selected item is not getting highlighted when visited again unlike Dropdown component  [#7330](https://github.com/primefaces/primereact/issues/7330)
+- AutoComplete: Selected item is not getting highlighted when visited again unlike Dropdown component [#7330](https://github.com/primefaces/primereact/issues/7330)
 - Multiselect: Сhip options can be closed outside of overflow [#7125](https://github.com/primefaces/primereact/issues/7125)
 - Dropdown: Arrows select not working when using optionValue [#7318](https://github.com/primefaces/primereact/issues/7318)
-- InputNumber: Infinite Loop When Unmount Component  [#7323](https://github.com/primefaces/primereact/issues/7323)
+- InputNumber: Infinite Loop When Unmount Component [#7323](https://github.com/primefaces/primereact/issues/7323)
 
 ## [10.8.4](https://github.com/primefaces/primereact/tree/10.8.4) (2024-09-09)
 
@@ -1069,7 +1075,7 @@ Field paths containing `__proto__`, `constructor` or `prototype` are now rejecte
 - Accessibility | Messages [\#5428](https://github.com/primefaces/primereact/issues/5428)
 - Accessibility | Media Section [\#5422](https://github.com/primefaces/primereact/issues/5422)
 - Headless Mode Update
-  - Dialog, ConfirmDialog, ConfirmPopup, Sidebar, Toast
+    - Dialog, ConfirmDialog, ConfirmPopup, Sidebar, Toast
 - Showcase Updates
 
 **Fixed bugs:**
