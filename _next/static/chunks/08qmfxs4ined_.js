@@ -1,0 +1,23 @@
+__turbopack_load_page_chunks__("/datatable", [
+  "static/chunks/2jp-us3wy0wxq.js",
+  "static/chunks/18c4nl9jfdf3r.js",
+  "static/chunks/1qv-g52kkb5tp.js",
+  "static/chunks/2yes0m3w4dho1.js",
+  "static/chunks/3n-imxjh1dr7g.js",
+  "static/chunks/0smalob2be1ez.js",
+  "static/chunks/1_ijsl7eowhe-.js",
+  "static/chunks/32los8ffzjfwu.js",
+  "static/chunks/41fzk_l4mh1di.js",
+  "static/chunks/212xukvylzuke.js",
+  "static/chunks/0epry61vcinjq.js",
+  "static/chunks/3wwlmbfs1cxds.js",
+  "static/chunks/1rhy2rzbp0b33.js",
+  "static/chunks/3w9cdflf2czhq.js",
+  "static/chunks/2ftnwc3xins8w.js",
+  "static/chunks/1avhbk4vtry2e.js",
+  "static/chunks/234egz3dxl5o0.js",
+  "static/chunks/05vq3hgh8kpxx.js",
+  "static/chunks/0qlzhoyallbwe.js",
+  "static/chunks/08wz3r-c3635c.js",
+  "static/chunks/turbopack-0l27hve2_13ig.js"
+])
