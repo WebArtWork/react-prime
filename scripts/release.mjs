@@ -38,7 +38,14 @@ const { name, version } = readJson('package.json');
 const isPublished = () => {
     const result = run(npm, ['view', `${name}@${version}`, 'version']);
 
-    return result.status === 0 && result.stdout.trim() === version;
+    if (result.status === 0) return result.stdout.trim() === version;
+
+    // Only a 404 means "not published": any other failure (authentication, rate limit, outage) stops the release,
+    // so a version that is on npm is never published twice.
+    if (/E404|404 Not Found/.test(result.stderr)) return false;
+
+    console.error(`npm view ${name}@${version} failed (${result.status}): ${result.stderr.trim()}`);
+    process.exit(1);
 };
 
 // A dry run always checks the build; a release skips the build when the version is on npm already.
@@ -67,11 +74,29 @@ const tagIsPushed = () => {
     return result.stdout.trim() !== '';
 };
 
+// A pushed tag whose GitHub release is missing (creating it failed after the tag was pushed). Checked only in the
+// release workflow, where gh has a token; elsewhere the answer is "not missing".
+const releaseIsMissing = (tag) => {
+    if (!process.env.CHANGESETS_OUTPUT || !process.env.GITHUB_REPOSITORY) return false;
+
+    const result = run('gh', ['release', 'view', tag, '--repo', process.env.GITHUB_REPOSITORY, '--json', 'tagName']);
+
+    if (result.status === 0) return false;
+
+    if (/release not found/i.test(result.stderr)) return true;
+
+    console.error(`gh release view ${tag} failed (${result.status}): ${result.stderr.trim()}`);
+    process.exit(1);
+};
+
 if (published && !dryRun) {
     // A rerun after the publish succeeded but tagging failed: finish the tag and release without publishing again.
     if (!tagIsPushed()) {
         tagAndReport();
         console.log(`${tag} is on npm but its tag is missing; tagged it for the GitHub release.`);
+    } else if (releaseIsMissing(tag)) {
+        tagAndReport();
+        console.log(`${tag} is tagged without a GitHub release; reported it so the release is created.`);
     } else {
         console.log(`${tag} is already on npm and tagged. Nothing to publish.`);
     }
